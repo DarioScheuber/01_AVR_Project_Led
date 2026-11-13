@@ -1,7 +1,7 @@
 /*******************************************************************************
- * Project : 00_AVR_Project_Template
+ * Project : 01_AVR_Project_Led
  * File    : main.c
- * Description   : Demo application for the AVR template project
+ * Description   : Lauflicht ueber LED1..LED4, solange S3 gedrueckt ist
  * Target  : AT90USB1287 @ 1 MHz
  * Author  : Dario Scheuber | OST
  * Date    : 13.11.2026
@@ -20,10 +20,16 @@
 
 // Include AVR libraries
 #include <avr/io.h>
+#include <util/delay.h>
 
+// LED1..LED4 liegen zusammenhaengend auf PD4..PD7
+#define LED_FIRST_PIN PD4
+#define LED_COUNT 4
+#define LED_MASK ((1 << PD4) | (1 << PD5) | (1 << PD6) | (1 << PD7))
 
-// Define the mask
 #define S3_MASK (1 << PINE0)
+
+#define STEP_DELAY_MS 150
 
 //------------------------------------------------------------------------------
 // Description: Application entry point, runs the main loop.
@@ -31,18 +37,23 @@
 // Out:   never returns
 //------------------------------------------------------------------------------
 int main(void) {
+    uint8_t n_step = 0;
+
+    PORTD &= ~LED_MASK;       // LEDs aus, bevor die Pins Ausgaenge werden
+    DDRD |= LED_MASK;
+    DDRE &= ~(1 << DDE0);     // S3 als Eingang
+    PORTE &= ~(1 << PORTE0);  // kein interner Pull-up, 47k extern vorhanden
 
     while (1) {
-        PORTD &= ~(1 << PORTD4);  // LED1 aus, bevor Pin Ausgang wird
-        DDRD |= (1 << DDD4);      // PD4 (LED1) als Ausgang
-        DDRE &= ~(1 << DDE0);     // PE0 (S3) als Eingang
-        PORTE &= ~(1 << PORTE0);  // kein interner Pull-up, 47k extern vorhanden
-        while (1) {
-            if ((PINE & S3_MASK) == 0) {  // S3 gedrückt (active low)
-                PORTD |= (1 << PORTD4);   // LED1 ein
-            } else {
-                PORTD &= ~(1 << PORTD4);  // LED1 aus
+        if ((PINE & S3_MASK) == 0) {  // S3 gedrueckt (active low)
+            PORTD = (PORTD & ~LED_MASK) | (1 << (LED_FIRST_PIN + n_step));
+            if (++n_step >= LED_COUNT) {
+                n_step = 0;
             }
+            _delay_ms(STEP_DELAY_MS);
+        } else {
+            PORTD &= ~LED_MASK;
+            n_step = 0;  // naechster Druck startet wieder bei LED1
         }
     }
 }
