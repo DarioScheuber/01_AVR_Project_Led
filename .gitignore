@@ -1,0 +1,21 @@
+# C build artifacts
+*.o
+*.obj
+*.a
+*.lib
+*.elf
+*.hex
+*.bin
+*.map
+*.exe
+
+# Common build directories
+bin/
+build/
+Debug/
+Release/
+
+# AVR toolchain output
+*.eep
+*.lss
+*.sym
