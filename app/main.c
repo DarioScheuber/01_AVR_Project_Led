@@ -33,15 +33,15 @@
 int main(void) {
 
     while (1) {
-        PORTD &= ~(1 << PORTD4);
-        DDRD |= (1 << DDD4); // Pin4 von Port D als Ausgang
-        DDRE &= ~(1 << DDE0);
-        PORTE &= ~(1 << PORTE0);
+        PORTD &= ~(1 << PORTD4);  // LED1 aus, bevor Pin Ausgang wird
+        DDRD |= (1 << DDD4);      // PD4 (LED1) als Ausgang
+        DDRE &= ~(1 << DDE0);     // PE0 (S3) als Eingang
+        PORTE &= ~(1 << PORTE0);  // kein interner Pull-up, 47k extern vorhanden
         while (1) {
-            if ((PINE & S3_MASK) == 0) {
-                PORTD |= (1 << PORTD4);
+            if ((PINE & S3_MASK) == 0) {  // S3 gedrückt (active low)
+                PORTD |= (1 << PORTD4);   // LED1 ein
             } else {
-                PORTD &= ~(1 << PORTD4);
+                PORTD &= ~(1 << PORTD4);  // LED1 aus
             }
         }
     }
