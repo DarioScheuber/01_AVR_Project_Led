@@ -22,7 +22,7 @@
 #define TASK_BUTTONS 4  // Aufgabe 4: S3..S6 -> D2..D5
 #define TASK_JOYSTICK 5 // Aufgabe 5: Joystickrichtung -> D2..D5
 #define TASK_COUNTER 6  // Zusatzaufgabe: Binaerzaehler mit S3 / S4
-#define TASK TASK_COUNTER
+#define TASK TASK_BUTTONS
 
 // Abtastperiode laenger als die Prellzeit der Taster (typ. < 10 ms)
 #define SAMPLE_PERIOD_MS 20
